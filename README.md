@@ -1,5 +1,7 @@
 # Certified bounds on the interval between pain and burn at 95 GHz
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22028656.svg)](https://doi.org/10.5281/zenodo.22028656)
+
 Source code for the manuscript *Certified bounds on the interval between pain
 and burn in 95 GHz millimetre-wave skin exposure* (H. Talleb, submitted to
 *Health Physics*). Every number and every figure in that manuscript is produced
