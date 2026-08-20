@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+authors:
+  - family-names: Talleb
+    given-names: Hakeim
+    orcid: https://orcid.org/0000-0002-2734-6242
+title: "Certified bounds on the interval between pain and burn in 95 GHz millimetre-wave skin exposure: source code"
+license: MIT

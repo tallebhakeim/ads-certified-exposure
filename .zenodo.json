@@ -1,0 +1,23 @@
+{
+ "title": "Certified bounds on the interval between pain and burn in 95 GHz millimetre-wave skin exposure: source code",
+ "upload_type": "software",
+ "license": "MIT",
+ "creators": [
+  {
+   "name": "Talleb, Hakeim",
+   "affiliation": "Sorbonne Universite, Universite Paris-Saclay, CNRS, CentraleSupelec, Laboratoire de Genie Electrique et Electronique de Paris (GeePs), 91192 Gif-sur-Yvette, France",
+   "orcid": "0000-0002-2734-6242"
+  }
+ ],
+ "keywords": [
+  "millimeter waves",
+  "skin",
+  "thermal effects",
+  "dosimetry",
+  "certified bounds",
+  "a posteriori error estimation",
+  "Pennes bioheat",
+  "directed energy"
+ ],
+ "description": "Source code for the manuscript 'Certified bounds on the interval between pain and burn in 95 GHz millimetre-wave skin exposure'. Computes guaranteed two-sided bounds on the time to pain and the time to a second-degree burn under millimetre-wave exposure, maps them on a trunk, and compares them with the ICNIRP (2020) and IEEE C95.1-2019 restrictions. Safety and injury-risk dosimetry only."
+}
