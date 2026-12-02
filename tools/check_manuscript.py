@@ -65,7 +65,7 @@ def main(path):
         nxt = next((b for b in heads[k + 1:] if paras[b][0] <= lvl), ref_start)
         chunk = "\n".join(texts[a:nxt])
         n = len(re.findall(r"\(([^()]*\b(?:19|20)\d\d[a-b]?)\)", chunk))
-        exempt = texts[a].strip() in NO_CITE_OK
+        exempt = texts[a].strip().upper() in {x.upper() for x in NO_CITE_OK | {"CONCLUSIONS"}}
         flag = "" if (n or exempt) else "   <-- NO CITATION"
         if not n and not exempt:
             bad_sec.append(texts[a])

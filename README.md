@@ -60,8 +60,10 @@ Arrhenius integrand carries the temperature enclosure into the endpoints.
     ads_transient.py  certified transient Pennes solver and Arrhenius damage
     ads_run.py        validation, verification, endpoints, sensitivity, bursts, scaling
     ads_torso.py      certified exposure map on a trunk and the critical escape speed
+    ads_threshold.py  power density above which the escape window stops protecting (R1)
+    make_figures_hpj.py  journal versions of the figures (no titles, 600 dpi TIFF)
     ads_limits.py     comparison with the ICNIRP and IEEE restrictions
-    make_figures.py   the ten manuscript figures
+    make_figures.py   the eleven manuscript figures
     results/          the json output that the manuscript reads
     figures/          the generated figures
     tools/            reference verification and manuscript checks
@@ -71,6 +73,7 @@ Arrhenius integrand carries the temperature enclosure into the endpoints.
     pip install -r requirements.txt
     python3 ads_run.py        # writes results/results.json         (~50 s)
     python3 ads_torso.py      # writes results/results_torso.json
+    python3 ads_threshold.py  # writes results/results_threshold.json
     python3 ads_limits.py     # writes results/results_limits.json
     python3 make_figures.py   # writes the figures
 

@@ -380,3 +380,41 @@ def fig10():
                        ha="center", fontsize=7)
     ax[1].grid(alpha=.3, axis="y", which="both")
     fig.tight_layout(); fig.savefig(fig_path("fig10_limits.png")); plt.close(fig)
+
+
+# --- Fig 11: the power density at which the window closes (revision R1) -----
+def fig11():
+    """Escape window from 0.5 to 30 W/cm2 against the time an escape takes.
+
+    Reads results_threshold.json (ads_threshold.py) and results.json.
+    """
+    RT = res("results_threshold.json")
+    sw = RT["sweep"]
+    S = np.array([r["S"] for r in sw])
+    wlo = np.array([r["window"][0] for r in sw]); whi = np.array([r["window"][1] for r in sw])
+    th = {r["criterion"]: r for r in RT["thresholds"]}
+    fig, ax = plt.subplots(figsize=(4.6, 3.4))
+    ax.axvspan(0.25, 3.0, color="0.9", zorder=0)
+    ax.annotate("range of\nTable 4", (0.62, 0.105), fontsize=7, color="0.35")
+    ax.loglog(S, wlo, "-", color="C0", lw=1.5, label="escape window $t_{burn}-t_{pain}$")
+    ax.fill_between(S, wlo, whi, color="C0", alpha=.4)
+    free = [th[k]["w_target"] for k in th if k.startswith("egress")]
+    ax.axhspan(min(free), max(free), color="C2", alpha=.25)
+    ax.axhline(0.25, color="C3", lw=1.0, ls="--")
+    crowd = [th[k] for k in th if k.startswith("crowd")]
+    for c in crowd:
+        ax.axhline(c["w_target"], color="C1", lw=0.9, ls=":")
+    ax.annotate("aversion, 0.25 s", (0.55, 0.27), fontsize=7, color="C3")
+    ax.annotate("free walking, reaction + egress", (0.55, 1.2), fontsize=7, color="C2")
+    for c in crowd:
+        ax.annotate(f"crowd flow {c['v']} m s$^{{-1}}$", (0.55, c["w_target"] * 1.08),
+                    fontsize=7, color="C1")
+    for k, col in [(k, "C3" if k.startswith("aversion") else
+                    ("C1" if k.startswith("crowd") else "C2")) for k in th]:
+        r = th[k]
+        ax.plot([r["S_star"][0]], [r["w_target"]], "o", ms=4, color=col)
+    ax.set_xlim(0.5, 30); ax.set_ylim(0.1, 50)
+    ax.set_xlabel("incident power density [W cm$^{-2}$]")
+    ax.set_ylabel("time [s]")
+    ax.legend(loc="upper right"); ax.grid(alpha=.3, which="both")
+    fig.savefig(fig_path("fig11_threshold.png")); plt.close(fig)
